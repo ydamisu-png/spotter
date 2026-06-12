@@ -24,9 +24,17 @@ Open [http://localhost:3000](http://localhost:3000).
 
 ## Deploy (Vercel)
 
-- Root directory: `next`
-- Build: `npm run build`
-- Trip planning can take 10–60s on cold requests; `maxDuration` is set to 120s on the plan route (requires Vercel Pro for >10s on serverless, or use a long-running Node host)
+1. **Project Settings → General**
+   - **Framework Preset:** Next.js
+   - **Root Directory:** `.` (repo root)
+   - **Output Directory:** leave **empty** (do not use `dist` — that was for Vite)
+   - **Build Command:** `npm run build` (default)
+
+2. Push and redeploy. `vercel.json` in this repo sets `"framework": "nextjs"`.
+
+No environment variables required.
+
+**Note:** Trip planning can take 10–60s. The `/api/trip/plan` route sets `maxDuration = 120` (Vercel Pro may be required for >10s serverless timeout).
 
 ## Legacy Django backend
 
