@@ -1,0 +1,436 @@
+/* FMCSA paper daily log — kept as CSS for precise grid/layout and PDF export fidelity */
+
+.log-sheet {
+  background: #fff;
+  color: #111;
+  border: 1px solid #111;
+  padding: 0.75rem 1rem 1rem;
+  font-family: 'Times New Roman', Times, serif;
+  font-size: 0.72rem;
+  line-height: 1.25;
+  overflow-x: auto;
+}
+
+.log-sheet-top {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 0.5rem 1rem;
+  align-items: start;
+  margin-bottom: 0.5rem;
+}
+
+.log-sheet-title {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.log-sheet-subtitle {
+  margin: 0;
+  font-size: 0.85rem;
+}
+
+.log-sheet-date-block {
+  text-align: center;
+}
+
+.log-sheet-date-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  border-bottom: 1px solid #111;
+  padding-bottom: 0.15rem;
+  min-width: 180px;
+}
+
+.log-sheet-date-labels {
+  display: flex;
+  justify-content: space-around;
+  font-size: 0.62rem;
+  margin-top: 0.15rem;
+}
+
+.log-sheet-filing-note {
+  margin: 0;
+  font-size: 0.58rem;
+  text-align: right;
+  max-width: 220px;
+  justify-self: end;
+}
+
+.log-sheet-route {
+  margin-bottom: 0.5rem;
+}
+
+.log-sheet-field-line {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  margin-bottom: 0.35rem;
+}
+
+.log-sheet-field-label {
+  font-weight: 600;
+  margin-right: 0.35rem;
+}
+
+.log-sheet-route .log-sheet-field-line {
+  flex-direction: row;
+  align-items: baseline;
+  border-bottom: 1px solid #111;
+  padding-bottom: 0.1rem;
+}
+
+.log-sheet-field-value {
+  flex: 1;
+  min-height: 1em;
+}
+
+.log-sheet-field-caption {
+  font-size: 0.62rem;
+  border-top: 1px solid #111;
+  padding-top: 0.1rem;
+}
+
+.log-sheet-meta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.log-sheet-miles-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.35rem;
+  margin-bottom: 0.35rem;
+}
+
+.log-sheet-box {
+  border: 1px solid #111;
+  padding: 0.25rem 0.35rem;
+  min-height: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.log-sheet-box-wide {
+  min-height: 2.75rem;
+}
+
+.log-sheet-box-label {
+  font-size: 0.58rem;
+  line-height: 1.15;
+}
+
+.log-sheet-box-value {
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-top: 0.15rem;
+}
+
+.log-sheet-meta-right .log-sheet-field-line {
+  min-height: 2.25rem;
+}
+
+.log-duty-grid {
+  --duty-label-col: 118px;
+  --duty-total-col: 78px;
+  --duty-header-row: 28px;
+  --duty-data-row: 34px;
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--duty-label-col) 1fr var(--duty-total-col);
+  grid-template-rows: var(--duty-header-row) repeat(4, var(--duty-data-row));
+  border: 1px solid #111;
+  margin-bottom: 0.5rem;
+  box-sizing: border-box;
+}
+
+.log-duty-grid > * {
+  box-sizing: border-box;
+}
+
+.log-duty-grid-header {
+  grid-row: 1;
+}
+
+.log-duty-labels-header,
+.log-duty-row-label {
+  grid-column: 1;
+  border-right: 1px solid #111;
+}
+
+.log-duty-hour-header,
+.log-duty-row {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.log-duty-totals-header,
+.log-duty-total-cell {
+  grid-column: 3;
+  border-left: 1px solid #111;
+}
+
+.log-duty-labels-header {
+  background: #111;
+  border-bottom: 1px solid #111;
+  height: var(--duty-header-row);
+  min-height: 0;
+}
+
+.log-duty-row-label {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0 0.3rem;
+  border-bottom: 1px solid #111;
+  font-size: 0.62rem;
+  font-weight: 600;
+  line-height: 1.1;
+  height: var(--duty-data-row);
+  min-height: 0;
+  overflow: hidden;
+}
+
+.log-duty-grid-row-last {
+  border-bottom: none;
+}
+
+.log-duty-row-num {
+  font-weight: 700;
+}
+
+.log-duty-hour-header {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  align-items: center;
+  background: #111;
+  color: #fff;
+  font-size: 0.45rem;
+  text-align: center;
+  border-bottom: 1px solid #111;
+  height: var(--duty-header-row);
+  min-height: 0;
+  width: 100%;
+}
+
+.log-duty-hour-label {
+  padding: 0;
+  border-right: 1px solid #444;
+  line-height: 1;
+}
+
+.log-duty-hour-label:last-child {
+  border-right: none;
+}
+
+.log-duty-row {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  border-bottom: 1px solid #111;
+  height: var(--duty-data-row);
+  min-height: 0;
+}
+
+.log-duty-hour-cell {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 1fr;
+  height: 100%;
+  min-height: 0;
+  border-right: 1px solid #111;
+}
+
+.log-duty-hour-cell span {
+  display: block;
+  height: 100%;
+  min-height: 0;
+  border-right: 1px solid #ccc;
+}
+
+.log-duty-hour-cell span:last-child {
+  border-right: none;
+}
+
+.log-duty-graph-overlay {
+  grid-column: 2;
+  grid-row: 2 / 6;
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.log-duty-lines {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.log-duty-totals-header {
+  background: #111;
+  color: #fff;
+  font-size: 0.5rem;
+  text-align: center;
+  padding: 0 0.15rem;
+  border-bottom: 1px solid #111;
+  height: var(--duty-header-row);
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1.05;
+  white-space: nowrap;
+}
+
+.log-duty-total-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #111;
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1;
+  height: var(--duty-data-row);
+  min-height: 0;
+  width: 100%;
+}
+
+.log-sheet-section-title {
+  margin: 0 0 0.25rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.log-sheet-remarks {
+  border: 1px solid #111;
+  padding: 0.35rem 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.log-sheet-remarks-body {
+  min-height: 2.5rem;
+  margin-bottom: 0.35rem;
+}
+
+.log-sheet-remarks-list {
+  margin: 0;
+  padding-left: 1rem;
+  font-size: 0.68rem;
+}
+
+.log-sheet-remarks-empty {
+  margin: 0;
+  min-height: 2rem;
+}
+
+.log-sheet-shipping {
+  font-size: 0.65rem;
+  margin-bottom: 0.25rem;
+}
+
+.log-sheet-shipping-row {
+  display: flex;
+  align-items: baseline;
+  gap: 0.35rem;
+  margin-top: 0.15rem;
+}
+
+.log-sheet-shipping-line {
+  flex: 1;
+  border-bottom: 1px solid #111;
+  min-height: 0.9rem;
+}
+
+.log-sheet-remarks-note {
+  margin: 0;
+  font-size: 0.58rem;
+  font-style: italic;
+}
+
+.log-sheet-recap {
+  border: 1px solid #111;
+  padding: 0.35rem 0.5rem;
+}
+
+.log-sheet-recap-title {
+  font-weight: 700;
+  font-size: 0.75rem;
+  margin-bottom: 0.35rem;
+}
+
+.log-sheet-recap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.62rem;
+  margin-bottom: 0.25rem;
+}
+
+.log-sheet-recap-table th,
+.log-sheet-recap-table td {
+  border: 1px solid #111;
+  padding: 0.2rem 0.3rem;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.log-sheet-recap-table th {
+  background: #f5f5f5;
+  font-weight: 700;
+}
+
+.log-sheet-recap-table td {
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
+.log-sheet-recap-labels {
+  display: grid;
+  grid-template-columns: 1.2fr repeat(3, 1fr) repeat(3, 1fr);
+  gap: 0.15rem;
+  font-size: 0.52rem;
+  line-height: 1.2;
+  margin-bottom: 0.25rem;
+}
+
+.log-sheet-recap-footnote {
+  margin: 0;
+  font-size: 0.55rem;
+  text-align: right;
+}
+
+@media (max-width: 960px) {
+  .log-sheet-top {
+    grid-template-columns: 1fr;
+  }
+
+  .log-sheet-filing-note {
+    max-width: none;
+    text-align: left;
+  }
+
+  .log-sheet-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .log-duty-grid {
+    --duty-label-col: 90px;
+    --duty-total-col: 62px;
+  }
+
+  .log-sheet-recap-labels {
+    grid-template-columns: 1fr;
+  }
+}
